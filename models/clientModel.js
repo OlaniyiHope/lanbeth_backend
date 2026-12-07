@@ -292,39 +292,60 @@ category: {
       },
     ],
 
-    documents: [
-      {
-        documentType: {
-          type: String,
-          enum: [
-            "Care Plan",
-            "Identity Document",
-            "Medical Record",
-            "Medication Record",
-            "Assessment",
-            "Support Plan",
-            "Consent Form",
-            "Risk Assessment",
-            "Training Record",
-            "Other",
-          ],
-          required: true,
-        },
-        title: { type: String },
-        dateOfAssessment: { type: Date }, // the single date for records and documents (no expiry date)
-        fileName: { type: String, required: true },
-        fileKey: { type: String, required: true },
-        fileUrl: { type: String },
-        uploadedAt: { type: Date, default: Date.now },
+    // documents: [
+    //   {
+    //     documentType: {
+    //       type: String,
+    //       enum: [
+    //         "Care Plan",
+    //         "Identity Document",
+    //         "Medical Record",
+    //         "Medication Record",
+    //         "Assessment",
+    //         "Support Plan",
+    //         "Consent Form",
+    //         "Risk Assessment",
+    //         "Training Record",
+    //         "Other",
+    //       ],
+    //       required: true,
+    //     },
+    //     title: { type: String },
+    //     dateOfAssessment: { type: Date },
+    //     expiryDate: { type: Date },  // the single date for records and documents (no expiry date)
+    //     fileName: { type: String, required: true },
+    //     fileKey: { type: String, required: true },
+    //     fileUrl: { type: String },
+    //     uploadedAt: { type: Date, default: Date.now },
 
-        // Which roles can see this document (item 14)
-        visibleTo: {
-          type: [{ type: String, enum: ["super_admin", "admin", "staff"] }],
-          default: DEFAULT_DOCUMENT_VIEWERS,
-        },
-      },
-    ],
+    //     // Which roles can see this document (item 14)
+    //     visibleTo: {
+    //       type: [{ type: String, enum: ["super_admin", "admin", "staff"] }],
+    //       default: DEFAULT_DOCUMENT_VIEWERS,
+    //     },
+    //   },
+    // ],
+documents: [
+  {
+    documentType: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    title: { type: String },
+    dateOfAssessment: { type: Date }, // date on the document
+    expiryDate: { type: Date },       // optional, only for documents that expire
+    fileName: { type: String, required: true },
+    fileKey: { type: String, required: true },
+    fileUrl: { type: String },
+    uploadedAt: { type: Date, default: Date.now },
 
+    visibleTo: {
+      type: [{ type: String, enum: ["super_admin", "admin", "staff"] }],
+      default: DEFAULT_DOCUMENT_VIEWERS,
+    },
+  },
+],
     assignedStaff: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
   },
   { timestamps: true }
